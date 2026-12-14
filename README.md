@@ -1,6 +1,6 @@
 **Polski** | [English](README.en.md)
 
-# Badanie jakości wideo
+# CROVA: Crowdsourced Video Assessment
 
 Aplikacja Next.js zapisuje oceny i odpowiedzi w lokalnej bazie SQLite `video_quality.db`.
 
