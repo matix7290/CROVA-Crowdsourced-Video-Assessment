@@ -39,8 +39,7 @@ benchmark and `npm run db:backup`. Reference measurements are recorded in the
 
 ## Videos or images as stimuli
 
-In **Administrator panel → Stimuli → Stimulus type**
-(**Panel administratora → Stymuli → Rodzaj stymulów**), select MP4 videos or
+In **Administrator panel → Stimuli → Stimulus type**, select MP4 videos or
 JPG/JPEG, PNG or WebP images. Each study configuration uses one type of material.
 The file list, select-all action and folder import follow the selected type.
 Imported images are stored in `public/images` (50 MB per file), and videos in
@@ -48,8 +47,7 @@ Imported images are stored in `public/images` (50 MB per file), and videos in
 and does not overwrite existing files. Switching the stimulus type does not
 delete materials or questions; sessions already started retain their selected files.
 
-In **Flow and scales → Image display duration (s)**
-(**Przebieg i skale → Czas wyświetlania zdjęcia (s)**), set the exposure time from
+In **Flow and scales → Image display duration (s)**, set the exposure time from
 0.5 to 300 seconds, in 0.1-second increments; the default is 5 seconds. Timing
 starts after the image loads. Images retain their aspect ratio and are displayed
 without cropping or file optimization. The rating scale and any assigned control
@@ -61,7 +59,7 @@ Image studies support one or two parts, both rating scales and a 50/50 allocatio
 of scale order. In the second part, participants see the same images in the same
 order and for the same duration. Default Polish and English instructions adapt
 to the stimulus type. Custom text is preserved and can be edited under
-**Screen text** (**Teksty ekranów**). Stimulus type and exposure duration are copied
+**Screen text**. Stimulus type and exposure duration are copied
 into the session when it starts, so later configuration changes do not affect
 that session. Older configurations and results retain the `video` type.
 
@@ -154,24 +152,23 @@ the `standard` phase.
 
 ## Administrator panel
 
-Open the [administrator panel](http://localhost:3000/admin). Panel controls are
-currently labeled in Polish; participant screens support Polish and English.
+Open the [administrator panel](http://localhost:3000/admin).
 The panel includes:
 
-- **Stimuli** (**Stymuli**): video or image selection, folder and file import,
+- **Stimuli**: video or image selection, folder and file import,
   selection of study materials and preview.
-- **Flow and scales** (**Przebieg i skale**): buttons, slider or two parts, slider
+- **Flow and scales**: buttons, slider or two parts, slider
   step, labels for 1–5, random or selection order, screen test and automatic fullscreen.
-- **Screen text** (**Teksty ekranów**): instructions, transitions and thank-you
+- **Screen text**: instructions, transitions and thank-you
   text in Polish and English.
-- **Control questions** (**Pytania kontrolne**): table editing, part assignments
+- **Control questions**: table editing, part assignments
   for each question, optional answer keys and CSV import/export.
-- **Preview** (**Podgląd**): screens and scales using editor settings, without
+- **Preview**: screens and scales using editor settings, without
   creating sessions or saving responses.
-- **Results** (**Wyniki**): session statistics and CSV exports of ratings and
+- **Results**: session statistics and CSV exports of ratings and
   answers, optionally limited to completed sessions.
 
-**Save configuration** (**Zapisz konfigurację**) applies settings to new sessions.
+**Save configuration** applies settings to new sessions.
 Viewing the preview does not publish changes. Settings and questions are saved
 atomically in `config/study.json`. This local configuration file is excluded from
 Git and should be included in backups. Before the first save, the panel uses the
@@ -196,7 +193,7 @@ identifier. Configuration edits do not affect a study already in progress.
 Exports include `study_version`; older sessions without a settings snapshot use
 `legacy` and retain their existing two-part flow.
 In a study with one part, the question part selector is disabled and displays
-**Only study part** (**Jedyna część badania**). All questions assigned to a stimulus
+**Only study part**. All questions assigned to a stimulus
 are required, regardless of their CSV `part` value. Earlier assignments are
 preserved and restored when two parts are enabled again. This also applies to
 imported questions. Sessions started before part assignments were introduced
@@ -206,7 +203,7 @@ and `scale_type` distinguishes `categorical` from `continuous`.
 
 ### Automatic fullscreen
 
-Under **Flow and scales** (**Przebieg i skale**), the administrator configures
+Under **Flow and scales**, the administrator configures
 automatic fullscreen presentation of stimuli. Participants do not choose this
 setting on the welcome screen. It applies to all devices and is stored in both
 the configuration and the session snapshot; existing sessions are unaffected.
@@ -218,9 +215,9 @@ if it denies the request, the stimulus is still displayed.
 
 ### Scale order
 
-Under **Flow and scales → Scale order** (**Przebieg i skale → Kolejność skal**),
+Under **Flow and scales → Scale order**,
 select discrete scale first, slider first, or **Alternate between participants
-(50/50)** (**Na zmianę między uczestnikami (50/50)**). This setting applies to
+(50/50)**. This setting applies to
 studies with both scales. Each participant rates all selected stimuli in the
 first part, then sees the same stimuli in the same order in the second part.
 Control questions follow the assignment configured for each question.
@@ -235,7 +232,7 @@ group. Configuration edits do not change the order for sessions already started.
 Older sessions retain the discrete → slider order.
 
 Preview allows both orders to be checked without adding sessions. Under
-**Screen text** (**Teksty ekranów**), separate second-part instructions can be
+**Screen text**, separate second-part instructions can be
 edited for the slider and buttons. Rating and answer exports include `first_phase`
 and `phase_position` (1 or 2) to distinguish the assigned orders.
 
@@ -292,11 +289,10 @@ restoring saved configuration versions and Prolific completion settings.
 
 1. Set a password using `npm run admin:password`, restart the server and log in
    to `/admin`.
-2. Open **Access** (**Dostęp**), name the key and select **Add passkey**
-   (**Dodaj passkey**).
+2. Open **Access**, name the key and select **Add passkey**.
 3. Confirm key creation in the browser using Touch ID, a PIN, a phone or a
    hardware security key.
-4. For subsequent logins, select **Log in with passkey** (**Zaloguj się passkey**).
+4. For subsequent logins, select **Log in with passkey**.
    The password remains available as a recovery method.
 
 For local use, open `http://localhost:3000` (or your chosen port), even if you
@@ -324,7 +320,7 @@ expires after five minutes. Panel sessions last eight hours.
 Keep `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET` after registering a passkey.
 The hash enables password login, and the separate secret signs sessions. If keys
 exist in the database, removing authentication configuration does not enable
-access without login. Removing a key under **Access** (**Dostęp**) blocks future
+access without login. Removing a key under **Access** blocks future
 logins with that key, but does not end existing sessions or remove the entry from
 the device's passkey manager. Database backups also include administrator public
 keys; recovering the password alone does not remove registered keys.
