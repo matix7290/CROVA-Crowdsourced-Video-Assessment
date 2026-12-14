@@ -1,6 +1,6 @@
 [Polski](README.md) | **English**
 
-# Video quality study
+# CROVA: Crowdsourced Video Assessment
 
 This Next.js application stores ratings and responses in a local SQLite database,
 `video_quality.db`.
